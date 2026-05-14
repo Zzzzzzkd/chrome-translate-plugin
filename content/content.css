@@ -1,0 +1,9 @@
+/* content/content.css — 仅用于确保 shadow host 不干扰页面布局 */
+#translator-ext-host {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: visible !important;
+}

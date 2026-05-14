@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>强化复习 - 翻译记忆助手</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>强化复习</h1>
+      <div class="quiz-stats">
+        <span id="progressText">0 / 0</span>
+      </div>
+    </header>
+
+    <!-- 模式切换 -->
+    <div class="mode-tabs">
+      <button class="tab active" data-mode="flashcard">闪卡模式</button>
+      <button class="tab" data-mode="choice">选择题模式</button>
+    </div>
+
+    <!-- 空状态 -->
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <p>暂无待复习的词汇</p>
+      <p class="hint">翻译一些单词后，这里会自动出现复习内容</p>
+    </div>
+
+    <!-- 闪卡区域 -->
+    <div id="flashcardArea" class="quiz-area" style="display:none;">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner" id="flashcardInner">
+          <div class="flashcard-front">
+            <div class="card-word" id="cardWord"></div>
+            <div class="card-hint">点击卡片查看答案</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="card-translation" id="cardTranslation"></div>
+            <div class="card-grammar" id="cardGrammar"></div>
+            <div class="card-usage" id="cardUsage"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-buttons">
+        <button class="rate-btn rate-forget" id="btnForget">不记得</button>
+        <button class="rate-btn rate-fuzzy" id="btnFuzzy">有印象</button>
+        <button class="rate-btn rate-know" id="btnKnow">记住了</button>
+      </div>
+    </div>
+
+    <!-- 选择题区域 -->
+    <div id="choiceArea" class="quiz-area" style="display:none;">
+      <div class="choice-question">
+        <div class="choice-word" id="choiceWord"></div>
+        <div class="choice-prompt">请选择正确的翻译：</div>
+      </div>
+      <div class="choice-options" id="choiceOptions"></div>
+      <div class="choice-feedback" id="choiceFeedback" style="display:none;"></div>
+      <button class="next-btn" id="choiceNext" style="display:none;">下一题</button>
+    </div>
+
+    <!-- 完成状态 -->
+    <div id="completeState" class="complete-state" style="display:none;">
+      <h2>本轮复习完成!</h2>
+      <div class="complete-stats">
+        <div class="stat-item">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-label">总题数</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="statCorrect">0</span>
+          <span class="stat-label">记住</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="statWrong">0</span>
+          <span class="stat-label">需加强</span>
+        </div>
+      </div>
+      <button class="btn-restart" id="restartBtn">再来一轮</button>
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

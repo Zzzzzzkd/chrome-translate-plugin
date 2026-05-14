@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>翻译记忆助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="header">
+      <h1>翻译记忆助手</h1>
+      <div class="stats-badge" id="dueCount" title="待复习单词数"></div>
+    </div>
+
+    <!-- 快捷入口 -->
+    <div class="actions">
+      <button class="action-btn" id="quizBtn">开始复习</button>
+      <button class="action-btn" id="statsBtn">学习进度</button>
+      <button class="action-btn" id="optionsBtn">设置</button>
+    </div>
+
+    <!-- 最近翻译 -->
+    <div class="section">
+      <h2>最近翻译</h2>
+      <div id="historyList" class="history-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

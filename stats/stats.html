@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>学习进度 - 翻译记忆助手</title>
+  <link rel="stylesheet" href="stats.css">
+</head>
+<body>
+  <div class="container">
+    <h1>学习进度</h1>
+
+    <!-- 统计概览 -->
+    <div class="overview">
+      <div class="stat-card">
+        <div class="stat-num" id="totalWords">0</div>
+        <div class="stat-label">总词汇量</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="masteredWords">0</div>
+        <div class="stat-label">已掌握</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="learningWords">0</div>
+        <div class="stat-label">学习中</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="dueWords">0</div>
+        <div class="stat-label">待复习</div>
+      </div>
+    </div>
+
+    <!-- 近期学习 -->
+    <div class="section">
+      <h2>近期掌握</h2>
+      <div class="period-stats">
+        <span>本周: <strong id="weekMastered">0</strong> 词</span>
+        <span>本月: <strong id="monthMastered">0</strong> 词</span>
+      </div>
+    </div>
+
+    <!-- 学习曲线 -->
+    <div class="section">
+      <h2>每日学习曲线（近30天）</h2>
+      <canvas id="chartCanvas" width="520" height="200"></canvas>
+    </div>
+
+    <!-- 已掌握词汇列表 -->
+    <div class="section">
+      <h2>已掌握词汇</h2>
+      <input type="text" id="searchInput" class="search-input" placeholder="搜索词汇...">
+      <div id="masteredList" class="word-list"></div>
+    </div>
+  </div>
+
+  <script src="stats.js"></script>
+</body>
+</html>

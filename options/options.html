@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>翻译记忆助手 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>翻译记忆助手 - 设置</h1>
+
+    <!-- API 配置 -->
+    <section class="card">
+      <h2>API 配置</h2>
+      <div class="form-group">
+        <label for="baseUrl">API 地址 (Base URL)</label>
+        <input type="text" id="baseUrl" placeholder="例如: https://api.deepseek.com">
+        <p class="hint">豆包: https://ark.cn-beijing.volces.com/api/v3<br>
+          GLM: https://open.bigmodel.cn/api/paas/v4<br>
+          DeepSeek: https://api.deepseek.com</p>
+      </div>
+      <div class="form-group">
+        <label for="apiKey">API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-xxxxxxxx">
+      </div>
+      <div class="form-group">
+        <label for="model">模型名称</label>
+        <input type="text" id="model" placeholder="例如: deepseek-chat">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="maxTokens">最大 Tokens</label>
+          <input type="number" id="maxTokens" value="1024" min="100" max="4096">
+        </div>
+        <div class="form-group">
+          <label for="temperature">Temperature</label>
+          <input type="number" id="temperature" value="0.3" min="0" max="2" step="0.1">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="testBtn" class="btn btn-secondary">测试连接</button>
+        <span id="testResult" class="test-result"></span>
+      </div>
+    </section>
+
+    <!-- 行为设置 -->
+    <section class="card">
+      <h2>翻译行为</h2>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="showIcon" checked>
+          选中文本后显示翻译图标
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="autoTranslate">
+          选中文本后自动翻译（无需点击图标）
+        </label>
+        <p class="hint">开启后选中文本即自动翻译，可能会频繁调用 API</p>
+      </div>
+    </section>
+
+    <!-- 数据管理 -->
+    <section class="card">
+      <h2>数据管理</h2>
+      <div class="btn-row">
+        <button id="exportBtn" class="btn btn-secondary">导出数据 (JSON)</button>
+        <button id="importBtn" class="btn btn-secondary">导入数据</button>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+      </div>
+      <div class="btn-row" style="margin-top: 12px;">
+        <button id="clearBtn" class="btn btn-danger">清空所有数据</button>
+      </div>
+      <p id="dataMsg" class="test-result"></p>
+    </section>
+
+    <!-- Google Drive 同步 -->
+    <section class="card">
+      <h2>Google Drive 同步</h2>
+      <p class="hint">登录 Google 账号后，可将翻译记录备份到 Google Drive</p>
+      <div class="btn-row">
+        <button id="driveBackupBtn" class="btn btn-secondary">备份到 Drive</button>
+        <button id="driveRestoreBtn" class="btn btn-secondary">从 Drive 恢复</button>
+      </div>
+      <div class="form-group" style="margin-top: 12px;">
+        <label class="checkbox-label">
+          <input type="checkbox" id="autoSync">
+          每天自动备份
+        </label>
+      </div>
+      <p id="driveMsg" class="test-result"></p>
+    </section>
+
+    <!-- 保存按钮 -->
+    <div class="btn-row save-row">
+      <button id="saveBtn" class="btn btn-primary">保存设置</button>
+      <span id="saveMsg" class="test-result"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
